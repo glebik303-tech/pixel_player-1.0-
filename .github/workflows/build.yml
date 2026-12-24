@@ -11,11 +11,19 @@ jobs:
           java-version: '8'
       - name: Prepare Forge MDK
         run: |
+          mkdir mod
+          find . -name '*.zip' -exec unzip -qo {} -d mod \;
+          FILE=$(find . -name CrumblyMod.java | head -n 1)
+          if [ -z "$FILE" ]; then
+            echo "error: код мода не найден. Файлы в репозитории:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          SRC=${FILE%/main/java/com/crumbly/CrumblyMod.java}
           curl -fL -o mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.5-36.2.39/forge-1.16.5-36.2.39-mdk.zip
           unzip -q mdk.zip -d mdk
-          unzip -q crumbly*.zip -d mod
           rm -rf mdk/src
-          cp -r mod/src mdk/src
+          cp -r "$SRC" mdk/src
       - name: Build
         run: |
           cd mdk
