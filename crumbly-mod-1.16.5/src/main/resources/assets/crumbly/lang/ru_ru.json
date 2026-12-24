@@ -1,0 +1,12 @@
+{
+  "key.categories.crumbly": "Рассыпчатый игрок",
+  "key.crumbly.crumble": "Рассыпаться / собраться",
+  "key.crumbly.sneeze": "Чихнуть головой",
+  "key.crumbly.fist": "Ракетная рука",
+  "key.crumbly.detail": "Мелкие / крупные кубики",
+  "key.crumbly.toggle": "Включить / выключить мод",
+  "message.crumbly.on": "Рассыпчатость включена",
+  "message.crumbly.off": "Рассыпчатость выключена",
+  "message.crumbly.fine": "Мелкие кубики",
+  "message.crumbly.coarse": "Крупные кубики"
+}
