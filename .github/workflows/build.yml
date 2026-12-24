@@ -1,0 +1,27 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - name: Prepare Forge MDK
+        run: |
+          curl -fL -o mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.5-36.2.39/forge-1.16.5-36.2.39-mdk.zip
+          unzip -q mdk.zip -d mdk
+          unzip -q crumbly*.zip -d mod
+          rm -rf mdk/src
+          cp -r mod/src mdk/src
+      - name: Build
+        run: |
+          cd mdk
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crumbly-jar
+          path: mdk/build/libs/*.jar
